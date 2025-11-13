@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Parts - Sua Loja de Peças para Computador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>PC Parts</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="login-btn" onclick="openLoginModal()">Login</button>
+                <button class="cart-btn">🛒</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>As Melhores Peças para Seu PC</h2>
+            <p>Encontre processadores, placas de vídeo, memórias e muito mais!</p>
+            <button class="cta-btn" onclick="scrollToProducts()">Ver Produtos</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <h2>Nossos Produtos</h2>
+        <div class="products-grid">
+            <!-- Produto 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=400" alt="Processador Intel Core i9">
+                <h3>Processador Intel Core i9</h3>
+                <p class="price">R$ 2.499,90</p>
+                <button class="buy-btn" onclick="addToCart('Processador Intel Core i9', 2499.90)">Comprar</button>
+            </div>
+
+            <!-- Produto 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=400" alt="Placa de Vídeo RTX 4080">
+                <h3>Placa de Vídeo RTX 4080</h3>
+                <p class="price">R$ 4.999,90</p>
+                <button class="buy-btn" onclick="addToCart('Placa de Vídeo RTX 4080', 4999.90)">Comprar</button>
+            </div>
+
+            <!-- Produto 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=400" alt="Memória RAM 32GB">
+                <h3>Memória RAM 32GB DDR5</h3>
+                <p class="price">R$ 899,90</p>
+                <button class="buy-btn" onclick="addToCart('Memória RAM 32GB DDR5', 899.90)">Comprar</button>
+            </div>
+
+            <!-- Produto 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?w=400" alt="SSD 1TB NVMe">
+                <h3>SSD 1TB NVMe</h3>
+                <p class="price">R$ 499,90</p>
+                <button class="buy-btn" onclick="addToCart('SSD 1TB NVMe', 499.90)">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-submit-btn">Entrar</button>
+            </form>
+            <p class="register-link">Não tem conta? <a href="#" onclick="showRegister()">Cadastre-se</a></p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content payment-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Finalizar Compra</h2>
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="cardNumber">Número do Cartão:</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiryDate">Validade:</label>
+                        <input type="text" id="expiryDate" placeholder="MM/AA" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV:</label>
+                        <input type="text" id="cvv" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cardName">Nome no Cartão:</label>
+                    <input type="text" id="cardName" required>
+                </div>
+                <button class="pay-btn" onclick="processPayment()">Pagar Agora</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <span class="close-cart" onclick="closeCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Itens do carrinho serão adicionados aqui -->
+        </div>
+        <div class="cart-total">
+            <p>Total: R$ <span id="cartTotal">0,00</span></p>
+            <button class="checkout-btn" onclick="openPaymentModal()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
